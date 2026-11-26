@@ -1,0 +1,13 @@
+{
+  "test_id": "NT-5-tiny-geometry",
+  "fixture_id": "NT5_tiny.jpg",
+  "precondition": "Image dimensions 5\u00d75 (expected \u2265 224\u00d7224)",
+  "expected": "degraded=True, degraded_reason='image_too_small'",
+  "observed": {
+    "degraded": true,
+    "degraded_reason": "image_too_small"
+  },
+  "result": "PASS",
+  "recovery": "Reject image; log fixture; use full-resolution source",
+  "timestamp": "2026-11-26T14:00:57.764480Z"
+}

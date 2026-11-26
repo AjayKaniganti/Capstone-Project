@@ -1,0 +1,18 @@
+{
+  "test_id": "NT-1",
+  "fixture_id": "rare_species_001.jpg",
+  "precondition": "Only 1 sample of rare species in dataset",
+  "version": "EfficientNet-B0 / MegaDetector heuristic",
+  "configuration": {
+    "threshold": 0.1
+  },
+  "expected": "Detection returned; low-confidence or degraded label",
+  "observed": {
+    "is_empty": true,
+    "max_confidence": 3.6350710512584223e-31,
+    "degraded": true
+  },
+  "recovery_time_s": 0.009,
+  "residual_risk": "Rare species may be missed without augmentation (addressed in O3/CP2)",
+  "timestamp": "2026-11-26T14:00:57.713136Z"
+}

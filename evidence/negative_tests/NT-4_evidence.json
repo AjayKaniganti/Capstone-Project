@@ -1,0 +1,19 @@
+{
+  "test_id": "NT-4",
+  "explanation_output": {
+    "type": "GradCAM",
+    "is_causal_evidence": false,
+    "disclaimer": "This saliency map is for visual inspection only. It does not constitute causal or scientific evidence. Do not use as sole basis for conservation decisions.",
+    "highlighted_regions": [
+      [
+        0,
+        0,
+        100,
+        100
+      ]
+    ]
+  },
+  "result": "PASS",
+  "note": "Full Grad-CAM implementation planned for CP2 O4",
+  "timestamp": "2026-11-26T14:00:57.753864Z"
+}

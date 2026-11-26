@@ -1,0 +1,25 @@
+{
+  "test_id": "NT-3-complement",
+  "y_true": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2
+  ],
+  "y_pred": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aggregate_accuracy": 0.7143,
+  "rare_class_recall": 0.0,
+  "conclusion": "Aggregate accuracy masks complete failure on rare species. KPI-1 (rare_class_recall) must be reported separately \u2014 not hidden by mAP.",
+  "timestamp": "2026-11-26T14:00:57.719480Z"
+}

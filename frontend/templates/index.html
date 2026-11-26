@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WildGuard AI — Wildlife Species Detection & Monitoring</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=5">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-group">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <div class="logo-title">WildGuard AI — Field Detection Portal</div>
+        <div class="logo-sub">Automated Camera-Trap Wildlife Species Detection & Bounding Box Intelligence</div>
+      </div>
+    </div>
+    <div class="badge-status">● DETECTOR ONLINE (19 SPECIES)</div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('studio', this)">🎯 Live Detection Studio</button>
+    <button class="nav-tab" onclick="switchTab('camera', this)">📷 Real-Time Field Camera Feed</button>
+    <button class="nav-tab" onclick="switchTab('analytics', this)">📊 Population Analytics & KPIs</button>
+    <button class="nav-tab" onclick="switchTab('logs', this)">📜 Centralized Detection Database</button>
+  </div>
+
+  <main>
+    <!-- TAB 1: DETECTION STUDIO (Image & Video) -->
+    <div id="pane-studio" class="tab-pane active">
+      <div class="grid-2">
+        <!-- Left: Visual Screen -->
+        <div class="card">
+          <div class="card-title">
+            <span>Detection Screen (Bounding Box Overlay)</span>
+            <span id="screen-status" style="font-size: 0.8rem; color: var(--muted);">Ready</span>
+          </div>
+
+          <div class="display-box" id="main-display">
+            <div class="placeholder-text" id="display-placeholder">
+              <div class="placeholder-icon">📷</div>
+              <div style="font-size: 1.1rem; font-weight: 600; color: #fff;">No Image or Video Loaded</div>
+              <p style="margin-top: 6px;">Select a sample animal below, start the Live Webcam scanner, or drop any file
+                to run detection.</p>
+            </div>
+            <img id="detected-img" style="display: none;" />
+            <video id="studio-webcam" autoplay playsinline
+              style="display: none; width: 100%; height: auto; max-height: 520px; object-fit: contain;"></video>
+            <canvas id="studio-overlay-canvas"
+              style="display: none; position: absolute; top: 0; left: 0; pointer-events: none;"></canvas>
+          </div>
+
+          <!-- Live Webcam Scanner Toggle -->
+          <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+            <button class="btn" id="btn-studio-cam" onclick="toggleStudioWebcam()"
+              style="background: #238636; color: #fff;">
+              📹 Start Real-Time Live Webcam Detection
+            </button>
+            <button class="btn secondary" id="btn-switch-cam" onclick="switchCameraFacing()" style="display: none;">
+              🔄 Flip Camera (Front / Back)
+            </button>
+            <button class="btn secondary" id="btn-watch-remote" onclick="toggleRemoteWatch()">
+              📡 Watch Live Camera (From Phone / Remote)
+            </button>
+            <button class="btn secondary" id="btn-snap-studio" onclick="snapshotStudioFrame()" style="display: none;">
+              📸 Snap Current Frame
+            </button>
+          </div>
+
+          <!-- LIVE IMAGE STREAM CONTROL PANEL -->
+          <div
+            style="background: #10151c; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-top: 14px;">
+            <div
+              style="font-size: 0.82rem; font-weight: 700; color: #58a6ff; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+              <span>📡 LIVE IMAGE STREAM DETECTION (CONTINUOUS DATASET FEED)</span>
+              <span id="stream-badge" class="badge-status" style="font-size: 0.72rem;">READY</span>
+            </div>
+            <div class="stream-controls-wrap" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button class="btn" id="btn-live-stream" onclick="toggleLiveImageStream()"
+                  style="background: var(--accent); color: #000; font-weight: 700;">
+                  ▶️ Play Live Image Stream
+                </button>
+                <button class="btn secondary" onclick="stepLiveImageStream(-1)" title="Previous image">⏮️</button>
+                <button class="btn secondary" onclick="stepLiveImageStream(1)" title="Next image">⏭️</button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <select id="stream-speed" onchange="changeStreamSpeed(this.value)"
+                  style="background: #21262d; color: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 6px; font-size: 0.8rem;">
+                  <option value="600">Speed: Fast (0.6s)</option>
+                  <option value="1200" selected>Speed: Normal (1.2s)</option>
+                  <option value="2500">Speed: Relaxed (2.5s)</option>
+                </select>
+                <select id="stream-filter" onchange="changeStreamFilter(this.value)"
+                  style="background: #21262d; color: #fff; border: 1px solid var(--border); padding: 7px 10px; border-radius: 6px; font-size: 0.8rem;">
+                  <option value="user_dataset" selected>Your Dataset (Buffalo, Elephant, Rhino, Zebra)</option>
+                  <option value="all">All 19 Species</option>
+                  <option value="deer_bear_wolf">Forest (Deer, Bear, Wolf, Boar)</option>
+                </select>
+              </div>
+            </div>
+            <div
+              style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 0.78rem; color: var(--muted);">
+              <span id="stream-counter-text">Live Feed: 151 images from D:/PythonProject object
+                detection/final_data</span>
+              <span id="stream-filename" style="font-family: monospace; color: var(--accent); font-weight: 600;"></span>
+            </div>
+          </div>
+
+          <!-- 1-Click Samples Bar -->
+          <div style="margin-top: 16px;">
+            <div style="font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px;">
+              ⚡ 1-Click Sample Wildlife (From Your Dataset & Project):
+            </div>
+            <div class="preset-bar">
+              <button class="preset-btn" onclick="testPreset('elephant')">🐘 Elephant (Dataset)</button>
+              <button class="preset-btn" onclick="testPreset('zebra')">🦓 Zebra (Dataset)</button>
+              <button class="preset-btn" onclick="testPreset('buffalo')">🐃 Buffalo (Dataset)</button>
+              <button class="preset-btn" onclick="testPreset('rhino')">🦏 Rhino (Dataset)</button>
+              <button class="preset-btn" onclick="testPreset('deer')">🦌 Deer</button>
+              <button class="preset-btn" onclick="testPreset('bear')">🐻 Bear</button>
+              <button class="preset-btn" onclick="testPreset('wolf')">🐺 Wolf</button>
+              <button class="preset-btn" onclick="testPreset('rabbit')">🐇 Rabbit</button>
+              <button class="preset-btn" onclick="testPreset('empty')">🌿 Empty Frame</button>
+            </div>
+          </div>
+
+          <!-- File Upload Zone -->
+          <div style="margin-top: 12px;">
+            <input type="file" id="studio-file" accept="image/*,video/*" multiple style="display: none;"
+              onchange="handleStudioFile(event)">
+            <div class="dropzone" id="studio-dropzone" onclick="document.getElementById('studio-file').click()"
+              ondragover="event.preventDefault(); this.style.borderColor='var(--accent)';"
+              ondragleave="this.style.borderColor='var(--border)';"
+              ondrop="event.preventDefault(); this.style.borderColor='var(--border)'; if(event.dataTransfer && event.dataTransfer.files) handleStudioFile(Array.from(event.dataTransfer.files));">
+              <div style="font-size: 1.4rem;">📁</div>
+              <div style="font-weight: 600; margin-top: 4px;">Click or Drag Any Images / Video Here</div>
+              <div style="font-size: 0.78rem; color: var(--muted); margin-bottom: 8px;">Supports JPG, PNG, MP4, AVI · Single or Multiple Files</div>
+              <button type="button" class="btn secondary" style="font-size: 0.8rem; padding: 6px 14px; pointer-events: none;">Browse Files from Device</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Detailed Telemetry -->
+        <div class="card">
+          <div class="card-title">
+            <span>Species Classification Results</span>
+            <span id="result-pill" class="pill pill-empty">STANDBY</span>
+          </div>
+
+          <div id="telemetry-body" style="padding-top: 6px;">
+            <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px;">
+              <div style="font-size: 2rem; font-weight: 700; color: var(--accent);" id="res-species">—</div>
+              <div style="font-size: 1.2rem; font-weight: 600; color: var(--success);" id="res-conf"></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;">
+              <div style="background: #10151c; padding: 10px; border-radius: 6px; border: 1px solid var(--border);">
+                <div style="font-size: 0.75rem; color: var(--muted);">INFERENCE LATENCY</div>
+                <div style="font-size: 1.15rem; font-weight: 700; color: #fff;" id="res-latency">—</div>
+              </div>
+              <div style="background: #10151c; padding: 10px; border-radius: 6px; border: 1px solid var(--border);">
+                <div style="font-size: 0.75rem; color: var(--muted);">SENSOR STATUS</div>
+                <div style="font-size: 1.15rem; font-weight: 700; color: #fff;" id="res-degraded">—</div>
+              </div>
+            </div>
+
+            <div class="card-title" style="margin-top: 20px;">Top Probability Distribution</div>
+            <div id="candidates-list">
+              <p style="color: var(--muted); font-size: 0.85rem;">Run detection to view predictions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LIVE FIELD CAMERA / WEBCAM -->
+    <div id="pane-camera" class="tab-pane">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>Live Field Camera Stream</span>
+            <span class="badge-status" id="stream-status-badge">STANDBY</span>
+          </div>
+
+          <div class="display-box" style="min-height: 440px; position: relative;">
+            <!-- Live MJPEG Camera Feed -->
+            <img id="live-stream-img" src="" style="display: none; width: 100%; border-radius: 6px;" />
+            <!-- Browser Webcam Video Element -->
+            <video id="webcam-elem" autoplay playsinline
+              style="display: none; width: 100%; height: auto; max-height: 520px; object-fit: contain;"></video>
+            <canvas id="camera-overlay-canvas"
+              style="display: none; position: absolute; top: 0; left: 0; pointer-events: none;"></canvas>
+            <canvas id="webcam-canvas" style="display: none;"></canvas>
+
+            <div class="placeholder-text" id="camera-placeholder">
+              <div class="placeholder-icon">📡</div>
+              <div style="font-size: 1.1rem; font-weight: 600; color: #fff;">Camera Stream Inactive</div>
+              <p style="margin-top: 6px;">Choose a stream source below to start live real-time detection.</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="btn-field-stream" onclick="toggleFieldStream()">▶️ Start Field Camera
+              Stream</button>
+            <button class="btn secondary" id="btn-webcam" onclick="toggleWebcam()">📹 Use Browser Webcam</button>
+            <button class="btn secondary" id="btn-snap-cam" onclick="captureAndDetectWebcam()" style="display: none;">📷
+              Capture Frame</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Live Stream Telemetry</div>
+          <div id="live-telemetry-panel">
+            <p style="color: var(--muted);">Camera feed detections, bounding boxes, and species events stream
+              continuously into the SQLite database.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: POPULATION ANALYTICS & KPIS -->
+    <div id="pane-analytics" class="tab-pane">
+      <div class="grid-3">
+        <div class="card stat-card">
+          <div class="lbl">Total Wildlife Encounters</div>
+          <div class="val" id="total-det">546</div>
+        </div>
+        <div class="card stat-card">
+          <div class="lbl">Empty Frames Filtered</div>
+          <div class="val" id="empty-ct">234</div>
+        </div>
+        <div class="card stat-card">
+          <div class="lbl">Monitored Species</div>
+          <div class="val" id="species-ct">16</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">16-Species Detection Distribution</div>
+          <div id="species-bars-container">Loading…</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Camera-Trap Hotspot Zones</div>
+          <div id="hotspots-container">Loading…</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Capstone KPI Performance Benchmarks</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>KPI ID</th>
+                <th>Objective Metric</th>
+                <th>O2 Baseline</th>
+                <th>Target (CP2)</th>
+                <th>Validation Status</th>
+              </tr>
+            </thead>
+            <tbody id="kpi-tbody">Loading…</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CENTRALIZED DATABASE AUDIT LOGS -->
+    <div id="pane-logs" class="tab-pane">
+      <div class="card">
+        <div class="card-title">Centralized SQLite Database Logs (data/wildlife_detections.db)</div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Species</th>
+                <th>Confidence</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Latency</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody">Loading…</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    WildGuard AI · Camera-Trap Species Detection System · Department of CSE · Capstone Project
+  </footer>
+
+  <script src="/static/js/app.js?v=6"></script>
+</body>
+
+</html>

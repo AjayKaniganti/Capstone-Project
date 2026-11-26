@@ -1,0 +1,64 @@
+# ============================================================
+# Baseline Configuration — O2 (EfficientNet-B0 Fine-tune)
+# CP1 Semester VII | Batch C2C-49
+# ============================================================
+
+experiment:
+  name: "baseline_efficientnet_b0"
+  description: "O2 reference — fine-tune EfficientNet-B0 on Caltech Camera Traps top-10 species"
+  version: "1.0.0"
+  seed: 42
+
+data:
+  dataset: "caltech_camera_traps"
+  data_dir: "data/processed/classified"
+  splits_dir: "data/splits"
+  num_classes: 19
+  image_size: 224
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  # Independent test split (AC-3 — unseen, reserved before O3 tuning)
+  independent_test_split: "data/splits/independent_test"
+
+model:
+  architecture: "efficientnet_b0"
+  pretrained: true
+  freeze_backbone_epochs: 2    # Phase 1: train only head
+  unfreeze_at_epoch: 2         # Phase 2: fine-tune full network
+  dropout: 0.3
+
+training:
+  epochs: 5
+  batch_size: 32
+  optimizer: "adam"
+  lr_head: 0.001               # Phase 1 LR
+  lr_finetune: 0.0001          # Phase 2 LR
+  weight_decay: 1.0e-4
+  scheduler: "cosine"
+  patience: 5                  # Early stopping patience
+  checkpoint_dir: "models"
+  log_dir: "logs"
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "macro_f1"
+    - "per_class_recall"
+    - "macro_map"
+    - "rare_species_recall"
+    - "empty_frame_accuracy"
+    - "inference_latency_p95"
+    - "critical_scene_failure_rate"
+  confidence_intervals: true   # 95% CI via bootstrap
+  num_bootstrap: 1000
+  report_dir: "evidence/baseline"
+
+# Acceptance Conditions (AC)
+acceptance:
+  AC1_representative: true
+  AC3_independent_partition: "data/splits/independent_test"
+  AC4_frozen_versions:
+    torch: "2.2.2"
+    torchvision: "0.17.2"
+    model: "efficientnet_b0"

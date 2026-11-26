@@ -1,0 +1,12 @@
+{
+  "test_id": "NT-3",
+  "per_class_recalls": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "rare_class_recall": 0.0,
+  "overall_accuracy": 0.8771929824561403,
+  "conclusion": "Rare recall (0%) must be reported alongside overall accuracy (87%)",
+  "timestamp": "2026-11-26T14:00:57.751953Z"
+}

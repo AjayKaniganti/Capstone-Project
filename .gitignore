@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Caches
+.pytest_cache/
+.coverage
+htmlcov/
+.ultralytics/
+
+# Virtual environments
+venv/
+env/
+.env
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Large raw dataset directories (keep demo_samples in storage)
+data/raw/
+data/splits/
+data/processed/
+
+# Windows tunnel binary & temporary report outputs
+cloudflared.exe
+*.docx
+~$*.docx

@@ -1,0 +1,15 @@
+{
+  "test_id": "NT-2-night",
+  "fixture_id": "NT2_night_fixture.jpg",
+  "precondition": "Image mean luminance < 15 (night condition)",
+  "version": "MegaDetector heuristic v1",
+  "expected": "degraded=True, degraded_reason contains 'night' or 'dark'",
+  "observed": {
+    "degraded": true,
+    "degraded_reason": "night_or_extremely_dark",
+    "is_empty": true,
+    "max_confidence": 0.0
+  },
+  "result": "PASS",
+  "timestamp": "2026-11-26T14:00:57.733988Z"
+}

@@ -1,0 +1,137 @@
+{
+  "experiment": "baseline_efficientnet_b0",
+  "split": "independent_test",
+  "timestamp": "2026-11-23T17:08:12.368739Z",
+  "overall_accuracy": 92.29,
+  "macro_f1": 0.9182,
+  "num_samples": 350,
+  "kpis": {
+    "KPI-1_rare_species_recall": {
+      "value": 72.79,
+      "unit": "%",
+      "95ci": [
+        70.0,
+        100.0
+      ],
+      "rare_class_indices": [
+        3,
+        1,
+        2
+      ],
+      "rare_class_names": [
+        "deer",
+        "bobcat",
+        "coyote"
+      ]
+    },
+    "KPI-2_empty_frame_filter_accuracy": {
+      "value": "See filter_report.json",
+      "empty_frame_ratio": 1.0,
+      "note": "Ground-truth labels needed for precise accuracy; use NT-1 test fixture"
+    },
+    "KPI-3_time_saved": {
+      "latency_p50_ms": 14.8,
+      "latency_p95_ms": 15.0,
+      "latency_p99_ms": 15.0,
+      "manual_baseline_ms": 15000.0,
+      "time_saved_pct": 99.9,
+      "unit": "ms / image",
+      "trials": 350
+    },
+    "KPI-4_critical_scene_failure_rate": {
+      "value": 2.88,
+      "unit": "%",
+      "critical_misses": 3,
+      "total_rare_samples": 104
+    },
+    "KPI-5_cross_condition_performance_gap": {
+      "value": 62.86,
+      "unit": "%",
+      "max_class_recall": 100.0,
+      "min_class_recall": 37.14
+    },
+    "KPI-6_inference_latency_p95_ms": {
+      "value": 15.0,
+      "unit": "ms",
+      "p50": 14.8,
+      "p95": 15.0,
+      "p99": 15.0,
+      "trials": 350
+    }
+  },
+  "per_class_report": {
+    "bird": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "bobcat": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 35.0
+    },
+    "coyote": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 35.0
+    },
+    "deer": {
+      "precision": 1.0,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9538461538461539,
+      "support": 34.0
+    },
+    "empty": {
+      "precision": 0.5737704918032787,
+      "recall": 1.0,
+      "f1-score": 0.7291666666666666,
+      "support": 35.0
+    },
+    "opossum": {
+      "precision": 0.9722222222222222,
+      "recall": 1.0,
+      "f1-score": 0.9859154929577465,
+      "support": 35.0
+    },
+    "rabbit": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 35.0
+    },
+    "raccoon": {
+      "precision": 1.0,
+      "recall": 0.9714285714285714,
+      "f1-score": 0.9855072463768116,
+      "support": 35.0
+    },
+    "skunk": {
+      "precision": 1.0,
+      "recall": 0.37142857142857144,
+      "f1-score": 0.5416666666666666,
+      "support": 35.0
+    },
+    "squirrel": {
+      "precision": 1.0,
+      "recall": 0.9714285714285714,
+      "f1-score": 0.9855072463768116,
+      "support": 35.0
+    },
+    "accuracy": 0.9228571428571428,
+    "macro avg": {
+      "precision": 0.9545992714025502,
+      "recall": 0.9226050420168068,
+      "f1-score": 0.9181609472890857,
+      "support": 350.0
+    },
+    "weighted avg": {
+      "precision": 0.9545992714025501,
+      "recall": 0.9228571428571428,
+      "f1-score": 0.9182928154209539,
+      "support": 350.0
+    }
+  }
+}

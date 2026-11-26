@@ -1,0 +1,12 @@
+{
+  "test_id": "NT-2-blur",
+  "fixture_id": "NT2_blur_fixture.jpg",
+  "precondition": "Zero-variance image (simulating severe blur/occlusion)",
+  "expected": "degraded=True",
+  "observed": {
+    "degraded": true,
+    "degraded_reason": "blurred_or_low_contrast"
+  },
+  "result": "PASS",
+  "timestamp": "2026-11-26T14:00:57.747152Z"
+}

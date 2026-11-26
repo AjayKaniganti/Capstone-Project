@@ -1,0 +1,9 @@
+{
+  "experiment": "baseline_efficientnet_b0",
+  "best_epoch": 4,
+  "best_val_accuracy": 0.9803,
+  "total_epochs_run": 5,
+  "training_time_seconds": 440.8,
+  "device": "cpu",
+  "timestamp": "2026-11-24T06:39:51.721416Z"
+}

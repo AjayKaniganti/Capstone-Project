@@ -1,0 +1,54 @@
+# ============================================================
+# Camera-Trap Species Detection — Requirements
+# CP1 (Semester VII) — CPU-compatible versions
+# ============================================================
+
+# Deep learning (CPU)
+torch==2.2.2
+torchvision==0.17.2
+torchaudio==2.2.2
+
+# Computer vision
+opencv-python==4.9.0.80
+Pillow==10.3.0
+albumentations==1.4.3
+
+# Data & numerics
+numpy==1.26.4
+pandas==2.2.1
+scikit-learn==1.4.1.post1
+scipy==1.13.0
+matplotlib==3.8.4
+seaborn==0.13.2
+
+# MegaDetector / COCO tools
+humanfriendly==10.0
+jsonpickle==3.0.4
+requests==2.31.0
+tqdm==4.66.2
+
+# YAML config
+PyYAML==6.0.1
+
+# Web dashboard & deployment
+Flask==3.0.3
+Flask-CORS==4.0.0
+gunicorn>=21.2.0
+waitress>=2.1.2
+ultralytics>=8.0.0
+
+# Testing
+pytest==8.1.1
+pytest-cov==5.0.0
+
+# Evidence & logging
+loguru==0.7.2
+
+# Notebooks (optional)
+jupyter==1.0.0
+ipywidgets==8.1.2
+
+# Utilities
+python-dotenv==1.0.1
+typer==0.12.3
+rich==13.7.1
